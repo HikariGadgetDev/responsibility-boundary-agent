@@ -1,1 +1,1 @@
-# rba/src/rba/core/targets/__init__.py
+# ResponsibilityBoundaryAgent/src/rba/core/targets/__init__.py

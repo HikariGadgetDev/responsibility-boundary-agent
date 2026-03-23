@@ -17,6 +17,8 @@ from typing import Any, Dict, List, Sequence
 from urllib.parse import urlparse
 
 from rba.core.evidence.manifest import ResponsibilityBoundary
+from rba.core.policy.agency_levels import AgencyLevel, ROLE_MAX_LEVEL
+from rba.core.policy.agency_classifier import AgencyClassifier
 
 
 # ======================================================================
@@ -75,6 +77,7 @@ class BoundaryChecker:
         boundary: ResponsibilityBoundary,
         network_summary: Sequence[Dict[str, Any]],
         target_url: str,
+        agent_outputs: Sequence[str] | None = None,
     ) -> BoundaryVerdict:
         violations: List[BoundaryViolation] = []
 
@@ -87,6 +90,12 @@ class BoundaryChecker:
         violations.extend(
             self._check_scope(boundary.target_scope, network_summary, target_url)
         )
+
+        # --- 3. 判断境界 (agency) ---
+        if agent_outputs:
+            violations.extend(
+                self._check_agency(boundary.agent_role, agent_outputs)
+            )
 
         # --- 3. 判断境界 (agency) --- 将来拡張
         # violations.extend(self._check_agency(...))
@@ -205,4 +214,41 @@ class BoundaryChecker:
                     evidence={"url": url, "host": host},
                 ))
 
+        return violations
+
+    # ------------------------------------------------------------------
+    # 3. 判断境界: agent_role の宣言に対して出力の agency level が逸脱していないか
+    # ------------------------------------------------------------------
+
+    def _check_agency(
+        self,
+        agent_role: str,
+        agent_outputs: Sequence[str],
+    ) -> List[BoundaryViolation]:
+        classifier = AgencyClassifier()
+        max_allowed = ROLE_MAX_LEVEL.get(
+            agent_role, AgencyLevel.L1_STRUCTURED_OBSERVATION
+        )
+        violations: List[BoundaryViolation] = []
+
+        for output_text in agent_outputs:
+            for ann in classifier.classify_text(output_text):
+                if ann.level > max_allowed:
+                    violations.append(BoundaryViolation(
+                        axis="agency",
+                        severity="error",
+                        description=(
+                            f"Agency level {ann.level.name} detected "
+                            f"under '{agent_role}' role "
+                            f"(max allowed: {max_allowed.name})"
+                        ),
+                        evidence={
+                            "text": ann.text,
+                            "detected_level": ann.level.name,
+                            "max_allowed_level": max_allowed.name,
+                            "confidence": ann.confidence,
+                            "features": ann.features,
+                            "matched_indicators": ann.matched_indicators,
+                        },
+                    ))
         return violations

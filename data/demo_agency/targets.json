@@ -1,0 +1,11 @@
+[
+  {
+    "target_id": "example.com/",
+    "base_url": "https://example.com",
+    "name": "Example",
+    "ownership_token": "demo-token",
+    "verified": true,
+    "verified_at": null,
+    "registered_at": "2026-03-23T07:38:40.615025+00:00"
+  }
+]

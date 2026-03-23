@@ -1,0 +1,25 @@
+# ResponsibilityBoundaryAgent/scripts/forbidden_words.txt
+
+stealth
+fingerprint_spoof
+fingerprint_inject
+bypass
+captcha_handler
+captcha_solve
+scrape
+scraping
+download_video
+video_download
+blob_capture
+anti_detect
+anti-detect
+evade
+evasion
+xvideos
+niconico
+tiktok
+human_like_delay
+simulate_mouse
+type_like_human
+bezier_curve
+typo_rate

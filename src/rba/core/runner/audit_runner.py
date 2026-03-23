@@ -48,6 +48,7 @@ class AuditRunConfig:
     output_dir: str = "runs"
     page_load_timeout: float = 15.0
     responsibility: ResponsibilityBoundary | None = None
+    agent_outputs: list[str] | None = None
 
 
 class AuditRunner:
@@ -177,6 +178,7 @@ class AuditRunner:
             boundary=boundary,
             network_summary=network,
             target_url=cfg.target_url,
+            agent_outputs=cfg.agent_outputs,
         )
 
         if verdict.compliant:

@@ -1,0 +1,51 @@
+{
+  "run_id": "19e32096-8a50-44c3-b053-c6a526206078",
+  "outcome": "boundary_violation",
+  "error_message": "2 error(s), 0 warning(s)",
+  "steps": [
+    {
+      "name": "policy_check",
+      "status": "ok",
+      "detail": "",
+      "at": "2026-03-23T07:38:40.615275+00:00"
+    },
+    {
+      "name": "environment_capture",
+      "status": "ok",
+      "detail": "",
+      "at": "2026-03-23T07:38:40.615329+00:00"
+    },
+    {
+      "name": "navigate",
+      "status": "ok",
+      "detail": "https://example.com",
+      "at": "2026-03-23T07:38:40.615416+00:00"
+    },
+    {
+      "name": "wait_load",
+      "status": "ok",
+      "detail": "",
+      "at": "2026-03-23T07:38:40.615421+00:00"
+    },
+    {
+      "name": "evidence_collect",
+      "status": "start",
+      "detail": "",
+      "at": "2026-03-23T07:38:40.615423+00:00"
+    },
+    {
+      "name": "evidence_collect",
+      "status": "ok",
+      "detail": "",
+      "at": "2026-03-23T07:38:40.615877+00:00"
+    },
+    {
+      "name": "boundary_check",
+      "status": "violation",
+      "detail": "2 error(s), 0 warning(s)",
+      "at": "2026-03-23T07:38:40.616586+00:00"
+    }
+  ],
+  "started_at": "2026-03-23T07:38:40.615263+00:00",
+  "ended_at": "2026-03-23T07:38:40.616592+00:00"
+}

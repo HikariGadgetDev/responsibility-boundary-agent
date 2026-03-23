@@ -1,4 +1,4 @@
-# ResponsibilityBoundaryAgent/core/evidence/hashchain.py
+# ResponsibilityBoundaryAgent/src/rba/core/evidence/file_hashes.py
 """
 改ざん検知 — 各証跡ファイルの SHA-256 を記録する。
 

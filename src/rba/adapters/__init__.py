@@ -1,1 +1,1 @@
-# ResponsibilityBoundaryAgent/src/rba/adapters/playwright/_init__.py
+# ResponsibilityBoundaryAgent/src/rba/adapters/__init__.py
